@@ -76,7 +76,9 @@ def additional_config_validation():
     shape_class = config["imputation"]["location"].get("shape_class") or {}
     unknown = set(shape_class) - tech_map_set
     if unknown:
-        raise ValueError(f"imputation.location.shape_class has keys that are not mapped techs: {sorted(unknown)}")
+        raise ValueError(
+            f"imputation.location.shape_class has keys that are not mapped techs: {sorted(unknown)}"
+        )
 
 
 def get_excluded_powerplant_ids(category):
