@@ -17,6 +17,7 @@ pathvars:
     # Module results
     aggregated_capacity="<results>/{shapes}/aggregated/{adjustment}/{category}.parquet",
     powerplants="<results>/{shapes}/powerplants/{adjustment}/{category}.parquet",
+    dams="<results>/{shapes}/dams.parquet",
 
 
 # Load the example configuration. This will be overridden by users.
@@ -37,6 +38,7 @@ include: "rules/automatic.smk"
 include: "rules/prepare.smk"
 include: "rules/impute.smk"
 include: "rules/aggregate.smk"
+include: "rules/hydropower.smk"
 include: "rules/solar.smk"
 
 

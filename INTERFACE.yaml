@@ -40,6 +40,11 @@ pathvars:
     powerplants:
       default: "<results>/{shapes}/powerplants/{adjustment}/{category}.parquet"
       description: Disaggregated powerplants within polygons in the given shapefile.
+    dams:
+      default: "<results>/{shapes}/dams.parquet"
+      description: |
+        Dams with a known location, linked to the hydropower powerplants in the given shapefile by `powerplant_id`.
+        Dams keep their source location, even if it lies outside the shapes.
 wildcards:
   shapes: name of the provided shapefile.
   adjustment: >

@@ -126,6 +126,8 @@ class PlantSchema(gpa.GeoDataFrameModel):
     # Hydropower specifics
     reservoir_km3: Series[float] | None = gpa.Field(nullable=True, ge=0)
     """Reservoir volume."""
+    head_m: Series[float] | None = gpa.Field(nullable=True, gt=0)
+    """Reported hydraulic head."""
 
     @gpa.check("geometry", element_wise=True)
     def geom_not_empty(cls, geom):
@@ -136,6 +138,27 @@ class PlantSchema(gpa.GeoDataFrameModel):
         """Require ordered dates wherever both years are known."""
         known_dates = plants[["start_year", "end_year"]].notna().all(axis="columns")
         return ~known_dates | plants["end_year"].gt(plants["start_year"])
+
+
+class DamSchema(gpa.GeoDataFrameModel):
+    class Config:
+        coerce = True
+        strict = True
+
+    index: Index[int] = gpa.Field(unique=True)
+
+    dam_id: Series[str] = gpa.Field(unique=True)
+    "Unique ID for the dam."
+    powerplant_id: Series[str] = gpa.Field(unique=True)
+    "Powerplant supplied by the dam."
+    height_m: Series[float] = gpa.Field(nullable=True, gt=0)
+    "Dam height."
+    geometry: GeoSeries[Point] = gpa.Field()
+    "Dam location."
+
+    @gpa.check("geometry", element_wise=True)
+    def geom_not_empty(cls, geom):
+        return (geom is not None) and (not geom.is_empty) and geom.is_valid
 
 
 class FuelSchema(pa.DataFrameModel):
