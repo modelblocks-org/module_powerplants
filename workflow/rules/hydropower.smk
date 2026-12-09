@@ -1,8 +1,4 @@
-"""Rules for hydropower specifics.
-
-Dams are kept in a separate file because a GeoDataFrame holds a single geometry per row.
-Each dam is linked to the powerplant it supplies through `powerplant_id`.
-"""
+"""Rules for the hydropower special case."""
 
 
 rule hydropower_dams:

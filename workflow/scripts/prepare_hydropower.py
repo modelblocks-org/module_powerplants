@@ -80,9 +80,7 @@ def main():
     schema.validate(hydro_df).to_parquet(snakemake.output.output_path)
 
     dams = _dams(raw_df, crs)
-    dams = dams[dams["powerplant_id"].isin(hydro_df["powerplant_id"])]
-    dams = _schemas.DamSchema.validate(dams.reset_index(drop=True))
-    dams.to_parquet(snakemake.output.dams_path)
+    _schemas.DamSchema.validate(dams).to_parquet(snakemake.output.dams_path)
 
 
 if __name__ == "__main__":
