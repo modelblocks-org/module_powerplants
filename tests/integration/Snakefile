@@ -17,6 +17,7 @@ module module_powerplants:
         # Redirect specific module results (outputs)
         aggregated_capacity="results/outputs/{shapes}/aggregated/{adjustment}/{category}.parquet",
         powerplants="results/outputs/{shapes}/powerplants/{adjustment}/{category}.parquet",
+        dams="results/outputs/{shapes}/dams.parquet",
         # Redirect module intermediate files
         logs="resources/module/logs",
         resources="resources/module/resources",
@@ -50,5 +51,6 @@ rule all:
             "results/outputs/MNE/aggregated/adjusted/{category}.parquet",
             category=CATEGORIES,
         ),
+        "results/outputs/MNE/dams.parquet",
     message:
         "A generic test case for your module."

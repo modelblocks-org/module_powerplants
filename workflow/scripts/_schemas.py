@@ -25,6 +25,11 @@ SCENARIO_MAP = {
 IMPUTED_STATUS = {"planned", "operating", "retired"}
 
 
+def _check_geom_not_empty(geom) -> bool:
+    """Check that a geometry exists, is not empty and is valid."""
+    return (geom is not None) and (not geom.is_empty) and geom.is_valid
+
+
 class EIASchema(pa.DataFrameModel):
     class Config:
         coerce = True
@@ -56,7 +61,7 @@ class ShapeSchema(gpa.GeoDataFrameModel):
 
     @gpa.check("geometry", element_wise=True)
     def geom_not_empty(cls, geom):
-        return (geom is not None) and (not geom.is_empty) and geom.is_valid
+        return _check_geom_not_empty(geom)
 
 
 class AggregatedPlantSchema(pa.DataFrameModel):
@@ -126,16 +131,39 @@ class PlantSchema(gpa.GeoDataFrameModel):
     # Hydropower specifics
     reservoir_km3: Series[float] | None = gpa.Field(nullable=True, ge=0)
     """Reservoir volume."""
+    head_m: Series[float] | None = gpa.Field(nullable=True, gt=0)
+    """Reported hydraulic head."""
 
     @gpa.check("geometry", element_wise=True)
     def geom_not_empty(cls, geom):
-        return (geom is not None) and (not geom.is_empty) and geom.is_valid
+        return _check_geom_not_empty(geom)
 
     @gpa.dataframe_check
     def end_after_start(cls, plants: pd.DataFrame):
         """Require ordered dates wherever both years are known."""
         known_dates = plants[["start_year", "end_year"]].notna().all(axis="columns")
         return ~known_dates | plants["end_year"].gt(plants["start_year"])
+
+
+class DamSchema(gpa.GeoDataFrameModel):
+    class Config:
+        coerce = True
+        strict = True
+
+    index: Index[int] = gpa.Field(unique=True)
+
+    dam_id: Series[str] = gpa.Field(unique=True)
+    "Unique ID for the dam."
+    powerplant_id: Series[str] = gpa.Field(unique=True)
+    "Powerplant supplied by the dam."
+    height_m: Series[float] = gpa.Field(nullable=True, gt=0)
+    "Dam height."
+    geometry: GeoSeries[Point] = gpa.Field()
+    "Dam location."
+
+    @gpa.check("geometry", element_wise=True)
+    def geom_not_empty(cls, geom):
+        return _check_geom_not_empty(geom)
 
 
 class FuelSchema(pa.DataFrameModel):

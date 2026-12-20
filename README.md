@@ -117,6 +117,7 @@ Main outputs:
 
 - `<powerplants>`: disaggregated point-source powerplants. `unadjusted` outputs are available for `bioenergy`, `fossil`, `geothermal`, `hydropower`, `nuclear`, `large_solar`, and `wind`; `adjusted` outputs are available for the same categories except `large_solar`.
 - `<aggregated_capacity>`: capacity aggregated to the user-provided shapes. `bioenergy`, `fossil`, `geothermal`, `hydropower`, `nuclear`, and `wind` are available as `adjusted` or `unadjusted`; `large_solar` is available as `unadjusted`; `solar` is available as `adjusted`.
+- `<dams>`: dams of the `hydropower` powerplants, for those with a known dam location in GloHydroRes. Each dam is linked to its powerplant by `powerplant_id`, and keeps its source location.
 
 Please consult the [interface file](./INTERFACE.yaml) for exact path variables and wildcards.
 

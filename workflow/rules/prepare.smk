@@ -6,6 +6,7 @@ rule prepare_hydropower:
         glohydrores_path=rules.download_glohydrores.output.path,
     output:
         output_path="<resources>/automatic/prepared/hydropower.parquet",
+        dams_path="<resources>/automatic/prepared/hydropower_dams.parquet",
     log:
         "<logs>/prepare_hydropower.log",
     conda:
