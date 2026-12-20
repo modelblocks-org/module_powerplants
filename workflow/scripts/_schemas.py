@@ -25,6 +25,11 @@ SCENARIO_MAP = {
 IMPUTED_STATUS = {"planned", "operating", "retired"}
 
 
+def _check_geom_not_empty(geom) -> bool:
+    """Check that a geometry exists, is not empty and is valid."""
+    return (geom is not None) and (not geom.is_empty) and geom.is_valid
+
+
 class EIASchema(pa.DataFrameModel):
     class Config:
         coerce = True
@@ -56,7 +61,7 @@ class ShapeSchema(gpa.GeoDataFrameModel):
 
     @gpa.check("geometry", element_wise=True)
     def geom_not_empty(cls, geom):
-        return (geom is not None) and (not geom.is_empty) and geom.is_valid
+        return _check_geom_not_empty(geom)
 
 
 class AggregatedPlantSchema(pa.DataFrameModel):
@@ -131,7 +136,7 @@ class PlantSchema(gpa.GeoDataFrameModel):
 
     @gpa.check("geometry", element_wise=True)
     def geom_not_empty(cls, geom):
-        return (geom is not None) and (not geom.is_empty) and geom.is_valid
+        return _check_geom_not_empty(geom)
 
     @gpa.dataframe_check
     def end_after_start(cls, plants: pd.DataFrame):
@@ -158,7 +163,7 @@ class DamSchema(gpa.GeoDataFrameModel):
 
     @gpa.check("geometry", element_wise=True)
     def geom_not_empty(cls, geom):
-        return (geom is not None) and (not geom.is_empty) and geom.is_valid
+        return _check_geom_not_empty(geom)
 
 
 class FuelSchema(pa.DataFrameModel):
